@@ -43,12 +43,7 @@ study_and_simulate_ram/
 │   ├── ram_auto_wave.vcd
 │   ├── waveform_3_2.png
 │   └── terminal_result_3_2.txt
-│
-└── 3.3_Read_Timing/
-    ├── tb_ram_timing.v
-    ├── ram_timing.vcd
-    ├── waveform_3_3.png
-    └── terminal_result_3_3.txt
+
 
 3.1 Study and Simulate the RAM:
 In this section, the True Dual-Port RAM design is studied and simulated.
@@ -75,18 +70,6 @@ The testbench:
 Expected Result: "ALL TESTS PASSED"
 
 This confirms that all tested memory locations store and return the correct data.
-
-3.3 Investigation of RAM Read Timing:
-
-In this section, the synchronous read timing of the RAM is investigated.
-
-The testbench observes:
-- Read clock ("read_clk")
-- Read enable ("read_en")
-- Read address ("read_addr")
-- Read data ("read_data")
-
-When the read enable is high, the RAM updates the registered read data at the active rising edge of the read clock.
 
 When the read enable is low, the read data retains its previous value.
 
