@@ -91,8 +91,6 @@ iverilog -g2012 -o ram_auto ram_dp.v ram_dp_generic.v tb_ram_auto.v
 vvp ram_auto
 gtkwave ram_auto_wave.vcd
 
-Section 3.3
-
 iverilog -g2012 -o ram_timing ram_dp.v ram_dp_generic.v tb_ram_timing.v
 vvp ram_timing
 gtkwave ram_timing.vcd
