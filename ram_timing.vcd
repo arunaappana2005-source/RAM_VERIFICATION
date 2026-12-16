@@ -1,0 +1,117 @@
+$date
+	Wed Dec 16 13:19:30 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_ram_timing $end
+$var wire 32 ! read_data [31:0] $end
+$var reg 8 " read_addr [7:0] $end
+$var reg 1 # read_clk $end
+$var reg 1 $ read_en $end
+$var reg 8 % write_addr [7:0] $end
+$var reg 1 & write_clk $end
+$var reg 32 ' write_data [31:0] $end
+$var reg 1 ( write_en $end
+$scope module dut $end
+$var wire 8 ) read_addr [7:0] $end
+$var wire 1 # read_clk $end
+$var wire 1 $ read_en $end
+$var wire 8 * write_addr [7:0] $end
+$var wire 1 & write_clk $end
+$var wire 32 + write_data [31:0] $end
+$var wire 1 ( write_en $end
+$var wire 32 , write_mask [31:0] $end
+$var wire 32 - read_data [31:0] $end
+$scope begin genblk1 $end
+$scope module ram_dp_generic_0 $end
+$var wire 8 . read_addr [7:0] $end
+$var wire 1 # read_clk $end
+$var wire 1 $ read_en $end
+$var wire 8 / write_addr [7:0] $end
+$var wire 1 & write_clk $end
+$var wire 32 0 write_data [31:0] $end
+$var wire 1 ( write_en $end
+$var wire 32 1 write_mask [31:0] $end
+$var reg 32 2 read_data [31:0] $end
+$scope begin genblk2 $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+bx 2
+bz 1
+b0 0
+b0 /
+b0 .
+bx -
+bz ,
+b0 +
+b0 *
+b0 )
+0(
+b0 '
+0&
+b0 %
+0$
+0#
+b0 "
+bx !
+$end
+#5000
+1&
+#7000
+1#
+#10000
+b10010001101000101011001111000 '
+b10010001101000101011001111000 +
+b10010001101000101011001111000 0
+b101 %
+b101 *
+b101 /
+1(
+0&
+#14000
+0#
+#15000
+1&
+#20000
+0(
+0&
+#21000
+1#
+#25000
+1&
+#28000
+b101 "
+b101 )
+b101 .
+1$
+0#
+#30000
+0&
+#35000
+b10010001101000101011001111000 !
+b10010001101000101011001111000 -
+b10010001101000101011001111000 2
+1&
+1#
+#40000
+0&
+#42000
+0$
+0#
+#45000
+1&
+#49000
+1#
+#50000
+0&
+#52000
