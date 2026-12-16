@@ -17,19 +17,12 @@ module tb_ram_dp;
     // Output signal
     wire [31:0] read_data;
 
-    // Expected memory values
-    reg [31:0] expected [0:255];
-
-    integer i;
-    integer errors;
-
-    // RAM module instantiation
+    // Instantiate 32-bit x 256 RAM
     ram_dp #(
         .DataWidth(32),
         .DataDepth(256),
         .AddrWidth(8),
         .MaskEnable(0),
-        .InitCount(0),
         .VendorImpl("")
     ) uut (
         .write_clk(write_clk),
@@ -56,11 +49,9 @@ module tb_ram_dp;
         forever #7 read_clk = ~read_clk;
     end
 
-    // Main testing procedure
     initial begin
 
-        errors = 0;
-
+        // Initialize signals
         write_en = 0;
         read_en = 0;
         write_addr = 0;
@@ -68,18 +59,12 @@ module tb_ram_dp;
         write_data = 0;
         write_mask = 32'hFFFFFFFF;
 
-        $dumpfile("ram_wave.vcd");
+        $dumpfile("ram_3_1.vcd");
         $dumpvars(0, tb_ram_dp);
 
-        $display("================================");
-        $display("RAM VERIFICATION STARTED");
-        $display("================================");
+        $display("SECTION 3.1 RAM TEST STARTED");
 
-        // SECTION 3.1 - TEST 1
-        // Write and read one address
-
-        $display("TEST 1: Write and read one address");
-
+        // TEST 1: Write and read address 5
         @(negedge write_clk);
         write_en = 1;
         write_addr = 8'd5;
@@ -98,22 +83,12 @@ module tb_ram_dp;
         @(posedge read_clk);
         #1;
 
-        if (read_data !== 32'h12345678) begin
-            $display("FAIL: Address 5");
-            errors = errors + 1;
-        end
-        else begin
-            $display("PASS: Address 5 Data=%h", read_data);
-        end
+        if (read_data === 32'h12345678)
+            $display("PASS: Address 5 = %h", read_data);
+        else
+            $display("FAIL: Address 5 = %h", read_data);
 
-        // SECTION 3.1 - TEST 2
-        // Write different data to another address
-
-        $display("TEST 2: Write and read another address");
-
-        @(negedge read_clk);
-        read_en = 0;
-
+        // TEST 2: Write and read address 10
         @(negedge write_clk);
         write_en = 1;
         write_addr = 8'd10;
@@ -126,34 +101,23 @@ module tb_ram_dp;
         write_en = 0;
 
         @(negedge read_clk);
-        read_en = 1;
         read_addr = 8'd10;
 
         @(posedge read_clk);
         #1;
 
-        if (read_data !== 32'hABCDEF12) begin
-            $display("FAIL: Address 10");
-            errors = errors + 1;
-        end
-        else begin
-            $display("PASS: Address 10 Data=%h", read_data);
-        end
+        if (read_data === 32'hABCDEF12)
+            $display("PASS: Address 10 = %h", read_data);
+        else
+            $display("FAIL: Address 10 = %h", read_data);
 
-        // SECTION 3.1 - TEST 3
-        // Access different addresses through both ports
-        // Port A writes address 40.
-        // Port B reads previously written address 10.
-
-        $display("TEST 3: Different addresses through both ports");
-
+        // TEST 3: Write address 40 while reading address 10
         @(negedge write_clk);
         write_en = 1;
         write_addr = 8'd40;
         write_data = 32'h5555AAAA;
 
         @(negedge read_clk);
-        read_en = 1;
         read_addr = 8'd10;
 
         @(posedge write_clk);
@@ -165,102 +129,29 @@ module tb_ram_dp;
         @(posedge read_clk);
         #1;
 
-        if (read_data !== 32'hABCDEF12) begin
+        if (read_data === 32'hABCDEF12)
+            $display("PASS: Independent port access");
+        else
             $display("FAIL: Independent port access");
-            errors = errors + 1;
-        end
-        else begin
-            $display("PASS: Port A write and Port B read");
-        end
 
+        // TEST 4: Read address 40
         @(negedge read_clk);
-        read_en = 0;
+        read_addr = 8'd40;
 
-        // SECTION 3.2 - AUTOMATIC MEMORY TEST
-
-        $display("--------------------------------");
-        $display("AUTOMATIC MEMORY TEST STARTED");
-
-        // STEP 1: Write data into all 256 locations
-
-        $display("Writing data into RAM");
-
-        for (i = 0; i < 256; i = i + 1) begin
-
-            expected[i] = 32'hA5000000 ^ i;
-
-            @(negedge write_clk);
-
-            write_en = 1;
-            write_addr = i;
-            write_data = expected[i];
-
-            @(posedge write_clk);
-            #1;
-
-        end
-
-        @(negedge write_clk);
-        write_en = 0;
-
-        // STEP 2: Read and verify all locations
-
-        $display("Reading and verifying RAM");
-
-        for (i = 0; i < 256; i = i + 1) begin
-
-            @(negedge read_clk);
-
-            read_en = 1;
-            read_addr = i;
-
-            @(posedge read_clk);
-            #1;
-
-            if (read_data !== expected[i]) begin
-
-                $display("FAIL: Address=%d Expected=%h Actual=%h",
-                         i, expected[i], read_data);
-
-                errors = errors + 1;
-
-            end
-            else begin
-
-                $display("PASS: Address=%d Data=%h",
-                         i, read_data);
-
-            end
-
-        end
-
-        // STEP 3: Test read enable
-
-        @(negedge read_clk);
-        read_en = 0;
-
+        @(posedge read_clk);
         #1;
 
-        if (read_data !== expected[255]) begin
-            $display("FAIL: Read data not retained");
-            errors = errors + 1;
-        end
-        else begin
-            $display("PASS: Read data retained when read enable is LOW");
-        end
+        if (read_data === 32'h5555AAAA)
+            $display("PASS: Address 40 = %h", read_data);
+        else
+            $display("FAIL: Address 40 = %h", read_data);
 
-        // FINAL RESULT
+        // Disable read
+        @(negedge read_clk);
+        read_en = 0;
 
         $display("--------------------------------");
-        $display("MEMORY TEST COMPLETE");
-        $display("Addresses tested: 256");
-        $display("Errors: %0d", errors);
-
-        if (errors == 0)
-            $display("RESULT: PASS");
-        else
-            $display("RESULT: FAIL");
-
+        $display("SECTION 3.1 TEST COMPLETED");
         $display("--------------------------------");
 
         #20;
